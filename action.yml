@@ -44,7 +44,7 @@ runs:
       run: bash "$GITHUB_ACTION_PATH/scripts/action-lint.sh"
     - name: Upload SARIF
       if: ${{ always() && inputs.upload-sarif == 'true' && hashFiles(inputs.sarif-file) != '' }}
-      uses: github/codeql-action/upload-sarif@v3
+      uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: ${{ inputs.sarif-file }}
         category: shaderflux
